@@ -78,7 +78,7 @@ export function createTask(eventId, actor, { title, due, essential } = {}) {
   if (typeof essential !== 'boolean') throw new PlannerError(400, 'Specify whether the task is essential.')
   const id = randomUUID()
   return transaction(() => {
-    db.prepare("INSERT INTO tasks VALUES (?, ?, ?, NULL, ?, 'open', ?, '')").run(
+    db.prepare("INSERT INTO tasks (id, event_id, title, due, status, essential, note) VALUES (?, ?, ?, ?, 'open', ?, '')").run(
       id, eventId, requiredText(title, 'Task name', 120), dayValue(due), Number(essential)
     )
     log(id, actor, 'created', '')

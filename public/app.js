@@ -241,6 +241,21 @@ byId('views').addEventListener('click', event => {
 byId('task-search').addEventListener('input', renderTasks)
 byId('task-filter').addEventListener('change', renderTasks)
 byId('close-editor').addEventListener('click', () => editor.close())
+const assistant = byId('assistant')
+byId('ask-ai').addEventListener('click', () => {
+  const manager = canManage()
+  byId('assistant-context').textContent = snapshot.event.title + (manager ? ' · Event planning' : ' · My tasks')
+  byId('assistant-question').value = manager
+    ? 'What should we do first to get this event ready?'
+    : 'Break down my next task into simple steps.'
+  byId('assistant-status').textContent = ''
+  assistant.showModal()
+})
+byId('close-assistant').addEventListener('click', () => assistant.close())
+byId('assistant-form').addEventListener('submit', event => {
+  event.preventDefault()
+  byId('assistant-status').textContent = 'Couldn’t generate a suggestion. The planning assistant isn’t connected yet.'
+})
 byId('new-event').addEventListener('click', () => setupEditor('New event', [
   field('Event name', 'title', { max: 90 }), field('Event date', 'day', { type: 'date' }),
   field('Event goal', 'goal', { type: 'textarea', max: 280 })

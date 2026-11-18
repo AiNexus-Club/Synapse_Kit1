@@ -35,9 +35,10 @@ input[type=checkbox] { width: 1rem; height: 1rem; accent-color: var(--accent); }
   padding: clamp(2rem, 6vw, 6.5rem); display: flex; flex-direction: column; justify-content: space-between;
   gap: 3rem; color: #fff; background: radial-gradient(ellipse at 100% 95%, #255cc6, #112344 65%);
 }
+.login-cover > div:nth-child(2) { margin-block: auto; }
 .login-cover h1 { font-size: clamp(2.2rem, 5vw, 5.6rem); letter-spacing: -.065em; line-height: 1.02; margin: .7rem 0 1rem; }
 .login-cover p { max-width: 32ch; color: #c6d8f6; }
-.login-cover .eyebrow, .cover-foot { font-size: .8rem; font-weight: 650; letter-spacing: .07em; text-transform: uppercase; }
+.login-cover .eyebrow { font-size: .8rem; font-weight: 650; letter-spacing: .07em; text-transform: uppercase; }
 .login-panel { display: grid; place-items: center; min-width: 0; padding: 2rem; background: #fff; }
 .login-inner { width: min(100%, 420px); }
 .login-inner h2 { margin-bottom: .25rem; font-size: 1.85rem; letter-spacing: -.04em; }
@@ -123,7 +124,6 @@ dialog::backdrop { background: #111f3799; }
   .login-layout { grid-template-columns: 1fr; }
   .login-cover { padding: 1.15rem; gap: .8rem; }
   .login-cover h1 { margin: .35rem 0; }
-  .login-cover .cover-foot { display: none; }
   .login-panel { padding: 1rem; place-items: start center; }
   .metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .event-header { align-items: start; flex-direction: column; }
@@ -131,3 +131,8 @@ dialog::backdrop { background: #111f3799; }
   .filters input { flex: 1 1 120px; min-width: 0; }
 }
 
+
+.event-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem; }
+#assistant-form { display: grid; gap: .8rem; }
+#assistant-context { color: var(--muted); font-size: .9rem; overflow-wrap: anywhere; }
+#assistant-question { resize: vertical; }
